@@ -66,10 +66,6 @@ The project uses the public Superstore dataset from kaggle , which contains orde
 | Categories | Furniture, Office Supplies, Technology (17 sub-categories) |
 | Customer segments | Consumer, Corporate, Home Office |
 
-Main fields used:order date, ship date, ship mode, customer segment, region, state, city, category, sub-category, product, sales, quantity, discount and profit.
-
-Each row is one order line: one product within an order. One order can contain several order lines.
-
 ---
 
 ## 4. Approach
@@ -168,10 +164,11 @@ Final dataset: **9,994 rows × 22 columns**.
 - **Office Supplies** has lower sales but almost the same margin as Technology.
 - **Furniture** sells almost as much as Office Supplies but earns only a fraction of the profit.
 
-![Profit by sub-category](images/03_profit_by_subcategory.png)
+![Profit margin by sub-category](images/03_margin_by_subcategory.png)
 
 - **Copiers** are the most profitable sub-category ($55.6K profit, 37% margin), followed by Phones, Accessories, Paper and Binders.
-- **Tables** lose the most money (−$17.7K, −8.6% margin). **Bookcases** (−$3.5K) and **Supplies** (−$1.2K) also lose money overall.
+- By margin, **Labels, Paper and Envelopes** earn the most per dollar sold (42–44%), but their sales are small. Copiers combine a high margin (37.2%) with high sales.
+- **Tables** lose the most money (−$17.7K, −8.6% margin). Bookcases(−$3.5K) and Supplies (−$1.2K) also lose money overall.
 - **Machines** have $189K in sales but only $3.4K in profit (1.8% margin).
 
 #### Recommendation
@@ -193,8 +190,8 @@ Final dataset: **9,994 rows × 22 columns**.
 | High (over 40%) | 933 | $128,632 | −$99,559 | −77.4% | 100% |
 
 - **Discounts are the biggest single cause of losses.** Margin falls at every discount level and turns negative above 20%.
-- Order lines with a discount above 20% make up only 14% of order lines and 16% of sales, but they lost **$135,376**.
-- **Every** order line with a discount above 40% lost money.
+- Order lines with a discount above 20% make up only 14% of order lines and 16% of sales, but they lost $135,376.
+- Every order line with a discount above 40% lost money.
 - The correlation between discount and profit is **−0.22**. Profit tends to fall as discount rises, although discount is not the only factor.
 - Average discounts are highest in **Binders (37%)**, **Machines (31%)** and **Tables (26%)**. Binders and Machines are profitable without heavy discounts, but their order lines with discounts above 20% lost $38.5K and $29.6K respectively.
 - By category, order lines with discounts above 20% lost $54.5K in Furniture, $47.1K in Office Supplies and $33.8K in Technology.
@@ -266,16 +263,16 @@ Final dataset: **9,994 rows × 22 columns**.
 
 ### 7.6 Product performance
 
-- **306 of the products are loss-making**, with a combined loss of $77.1K.
+- **301 of the 1,862 products are loss-making** over the four years, with a combined loss of $76.7K. 1,558 products are profitable and 3 break even.
 - The **10 worst products account for 38% of all product-level losses**. They are mainly 3D printers (Cubify CubeX), large laser printers, conference tables and binding machines.
 - The **top 10 products by sales** account for only 10.6% of total sales, so revenue is not dependent on a few products.
-- **178 products** have more than $1,000 in sales but a margin below 5%. They sell well but earn almost nothing.
+- **177 products** have more than $1,000 in sales but a margin below 5%. They sell well but earn almost nothing.
 - The **Canon imageCLASS 2200 Advanced Copier** is both the top product by sales and the top product by profit.
 
 #### Recommendation
 
 - Start with the 10 worst products, which cause 38% of all product losses. Reprice them, stop discounting them, or remove them from the range.
-- Review the 178 products with more than $1,000 in sales and less than 5% margin, and raise prices where possible.
+- Review the 177 products with more than $1,000 in sales and less than 5% margin, and raise prices where possible.
 - Keep a healthy stock of top performers such as the Canon imageCLASS 2200 copier, which is the best product for both sales and profit.
 
 ### 7.7 Shipping
@@ -328,10 +325,10 @@ The table below brings together the recommendations from each section of the ana
 
 ## 10. Next Steps
 
-1. **Finish the Tableau dashboard** with KPI cards, trends, a regional map and discount analysis, and add the link to this report.
+1. **Publish the dashboard** and add its public link to this report (see Appendix C).
 2. **Discount scenario model:** estimate profit under different discount caps (for example 10%, 15% and 20%).
 3. **Customer segmentation (RFM):** group customers by how recently they bought, how often they buy and how much they spend.
-4. **Product-level pricing review** for the 178 high-sales, low-margin products.
+4. **Product-level pricing review** for the 177 high-sales, low-margin products.
 5. **Sales forecasting** for the next 12 months, using the seasonal pattern.
 
 ---
@@ -351,7 +348,7 @@ Ecommerce_Profitability_Analysis/
 │   └── Exploratory_Data_Analysis.ipynb    # EDA and charts
 ├── sql/
 │   └── ecommerce_profitability_analysis.sql   # 40 business questions in SQL
-├── Tableau/                               # dashboard (in progress)
+├── Tableau/                               # dashboard files
 └── Reports/
     ├── Ecommerce_Profitability_Report.md  # this report
     └── images/                            # charts used in this report
@@ -364,6 +361,32 @@ Ecommerce_Profitability_Analysis/
 3. Run the queries in `sql/ecommerce_profitability_analysis.sql`.
 4. Run `python/Exploratory_Data_Analysis.ipynb` for the charts and analysis.
 
-### C. Tableau dashboard
+### C. Interactive dashboard
 
-*To be added: dashboard screenshot and link to Tableau Public.*
+The findings in this report are also available as an interactive dashboard built in Google Looker Studio (formerly Data Studio). Every chart can be filtered by order year, region, customer segment and category.
+
+**Dashboard link:** *to be added*
+
+**Page 1: Executive Overview**
+
+| Element | What it shows |
+|---|---|
+| KPI cards | Total sales ($2.30M), total profit ($286.4K), profit margin (12.47%), total orders (5,009), average order value ($458.61) |
+| Monthly sales trend | Sales for every month from 2014 to 2017, with a trend line showing steady growth and the September to December peaks |
+| Profit by category | Technology and Office Supplies earn most of the profit; Furniture earns very little |
+| Sales by category | All three categories sell a similar amount, which shows Furniture's weak margin |
+| Profit by region | West and East lead; Central is the weakest |
+| Map | Profit by state |
+
+**Page 2: Product and Profitability Analysis**
+
+| Element | What it shows |
+|---|---|
+| KPI cards | Total sales, total products (1,862), profitable products (1,558), loss-making products (301), average discount (15.62%) |
+| Profit by sub-category | Profit for each sub-category, including the loss-making Tables, Bookcases and Supplies |
+| Discount by sub-category | Binders (37%), Machines (31%) and Tables (26%) have the highest average discounts |
+| Profit by product | The 10 most profitable products, led by the Canon imageCLASS 2200 copier ($25.2K) |
+| Loss by product | The 10 biggest loss-making products, led by the Cubify CubeX 3D printers |
+| Profit vs discount | Each order line's profit against its discount, showing losses growing as discounts rise |
+
+*Dashboard screenshots: to be added.*
