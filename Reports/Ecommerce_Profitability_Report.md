@@ -2,14 +2,6 @@
 
 **Analysis of four years of Superstore order data to find out where the business makes and loses money**
 
-| | |
-|---|---|
-| **Author** | Nishan Rana |
-| **Tools** | Python (pandas, matplotlib, seaborn), MySQL, SQL, Tableau |
-| **Data** | Superstore sales dataset, 9,994 order lines, January 2014 to December 2017 |
-| **Dashboard** | Tableau dashboard (link to be added) |
-
----
 
 ## Contents
 
@@ -29,9 +21,9 @@
 
 ## 1. Executive Summary
 
-Between 2014 and 2017 the business sold **$2.30M** and earned **$286K** in profit, a **12.5% profit margin**. Sales grew by 51% and profit by 89% over the four years, so the business is growing and becoming more profitable.
+Between 2014 and 2017 the business sold $2.30M and earned $286K in profit, a 12.5% profit margin. Sales grew by 51% and profit by 89% over the four years, so the business is growing and becoming more profitable.
 
-The main problem is **discounting**. Order lines with no discount earn a 29.5% margin. Once the discount goes above 20%, the business loses money on almost every sale: 90% of order lines with a 21–40% discount and 100% of order lines with a discount over 40% are loss-making. These heavily discounted order lines lost **$135K**, which is close to half of the profit the business actually made.
+The main problem is discounting. Order lines with no discount earn a 29.5% margin. Once the discount goes above 20%, the business loses money on almost every sale: 90% of order lines with a 21–40% discount and 100% of order lines with a discount over 40% are loss-making. These heavily discounted order lines lost $135K, which is close to half of the profit the business actually made.
 
 The same pattern explains the other weak spots:
 
@@ -45,7 +37,7 @@ The same pattern explains the other weak spots:
 
 ## 2. Business Problem and Objectives
 
-The business is growing its sales, but growth alone does not show whether each sale is worth making. Management wants to know **which products, regions, customers and pricing decisions add to profit and which take it away.**
+The business is growing its sales, but growth alone does not show whether each sale is worth making. Management wants to know which products, regions, customers and pricing decisions add to profit and which take it away.
 
 **Objectives**
 
@@ -61,7 +53,7 @@ The business is growing its sales, but growth alone does not show whether each s
 
 ## 3. Data Overview
 
-The project uses the public Superstore dataset, which contains order-level sales data for a US office supplies and furniture retailer.
+The project uses the public Superstore dataset from kaggle , which contains order-level sales data for a US office supplies and furniture retailer.
 
 | Item | Value |
 |---|---|
@@ -74,26 +66,18 @@ The project uses the public Superstore dataset, which contains order-level sales
 | Categories | Furniture, Office Supplies, Technology (17 sub-categories) |
 | Customer segments | Consumer, Corporate, Home Office |
 
-**Main fields used:** order date, ship date, ship mode, customer segment, region, state, city, category, sub-category, product, sales, quantity, discount and profit.
+Main fields used:order date, ship date, ship mode, customer segment, region, state, city, category, sub-category, product, sales, quantity, discount and profit.
 
-Each row is one **order line**: one product within an order. One order can contain several order lines.
+Each row is one order line: one product within an order. One order can contain several order lines.
 
 ---
 
 ## 4. Approach
 
 ```
-Raw CSV  →  Python cleaning  →  MySQL database  →  SQL analysis  →  Python EDA  →  Tableau dashboard  →  Report
+Raw CSV  →  Python cleaning  →  MySQL database  →  SQL analysis  →  Python EDA  →  Data Studio dashboard  →  Report
 ```
 
-| Step | Tool | Output |
-|---|---|---|
-| 1. Data cleaning | Python (pandas) | `data/Processed/Superstore_Cleaned.csv` |
-| 2. Load to database | Python (SQLAlchemy) + MySQL | `superstore` table |
-| 3. Business questions | SQL | 40 business questions answered in `sql/ecommerce_profitability_analysis.sql` |
-| 4. Exploratory analysis | Python (pandas, seaborn) | Charts and findings in `python/Exploratory_Data_Analysis.ipynb` |
-| 5. Dashboard | Tableau | Interactive dashboard (in progress) |
-| 6. Reporting | Markdown | This report |
 
 **Definitions used in this report**
 
@@ -130,9 +114,9 @@ Final dataset: **9,994 rows × 22 columns**.
 
 | KPI | Value |
 |---|---|
-| Total sales | **$2,297,201** |
-| Total profit | **$286,397** |
-| Profit margin | **12.5%** |
+| Total sales | $2,297,201 |
+| Total profit | $286,397 |
+| Profit margin | 12.5%|
 | Total orders | 5,009 |
 | Total customers | 793 |
 | Units sold | 37,873 |
@@ -166,6 +150,12 @@ Final dataset: **9,994 rows × 22 columns**.
 - **January and February** are the quietest months. February averages only about $15K in sales.
 - November has the highest sales but one of the lowest margins (10.1%). Its average discount is normal, so the lower margin comes from what is sold, not from deeper discounts.
 
+#### Recommendation
+
+- Prepare stock, staff and delivery capacity before September to December, because these months bring 43% of yearly sales.
+- Use small, targeted promotions in January and February to lift the slowest months, instead of deep discounts.
+- Check the product mix in November: sales are highest but the margin is only 10.1%, so promote higher-margin products during that month.
+
 ### 7.2 Category and sub-category performance
 
 | Category | Sales | Share of sales | Profit | Share of profit | Margin |
@@ -183,6 +173,13 @@ Final dataset: **9,994 rows × 22 columns**.
 - **Copiers** are the most profitable sub-category ($55.6K profit, 37% margin), followed by Phones, Accessories, Paper and Binders.
 - **Tables** lose the most money (−$17.7K, −8.6% margin). **Bookcases** (−$3.5K) and **Supplies** (−$1.2K) also lose money overall.
 - **Machines** have $189K in sales but only $3.4K in profit (1.8% margin).
+
+#### Recommendation
+
+- Review Furniture pricing first. Raise prices or reduce discounts on Tables and Bookcases, or stop selling the models that lose money on most sales.
+- Review supplier costs for Tables, since they lose money even though they sell well.
+- Promote the most profitable sub-categories (Copiers, Phones, Accessories and Paper) more strongly.
+- Check why Machines earn only a 1.8% margin before putting more effort into selling them.
 
 ### 7.3 Discount impact (main driver of losses)
 
@@ -203,6 +200,13 @@ Final dataset: **9,994 rows × 22 columns**.
 - By category, order lines with discounts above 20% lost $54.5K in Furniture, $47.1K in Office Supplies and $33.8K in Technology.
 
 > **What this means:** if order lines with discounts above 20% had only broken even, total profit would have been about **$422K instead of $286K**, an increase of up to 47%. This is an upper limit, because some of those sales might not have happened at a lower discount, but it shows how much profit the current discounting gives away.
+
+#### Recommendation
+
+- Set a standard discount limit of 20%. Any discount above 20% should need manager approval and a clear reason, such as clearing old stock.
+- Stop discounts above 40% completely, because every one of those order lines lost money.
+- Review discounts on Binders, Machines and Tables first, because they have the highest average discounts.
+- Track the share of order lines with discounts above 20% every month, to check that the new rule is followed.
 
 ### 7.4 Regional and state performance
 
@@ -226,6 +230,13 @@ Final dataset: **9,994 rows × 22 columns**.
 - Texas has the third-highest sales of any state ($170K) but the biggest loss.
 - At city level, **116 of 531 cities** lose money. Philadelphia has the fifth-highest sales ($109K) but loses $13.8K.
 
+#### Recommendation
+
+- Bring discounts in the Central region closer to the West's level (about 11%), because high discounts are the main reason for Central's low margin.
+- Review pricing and discounts in Texas, Ohio, Pennsylvania and Illinois first. Together they lost $70.9K.
+- Use California, New York and Washington as examples of what works, and compare their discount levels and product mix with the loss-making states.
+- Look closely at large cities that lose money, such as Philadelphia, to find which products and discounts cause the losses.
+
 ### 7.5 Customer segments and customers
 
 | Segment | Sales | Profit | Margin | Customers | Orders |
@@ -246,6 +257,13 @@ Final dataset: **9,994 rows × 22 columns**.
 - The biggest loss-making customer lost $6,626 on $5,690 of sales, so the business lost more than the customer paid.
 - The top 10 customers by profit each earned the business between $2.9K and $9.0K.
 
+#### Recommendation
+
+- Grow the Home Office and Corporate segments, because they earn higher margins than Consumer.
+- Improve Consumer margins in the Central region (currently 3.4%) by reducing discounts there.
+- Before agreeing new deals with the 155 unprofitable customers, check which discounts and products caused their losses.
+- Rank customers by profit, not only by sales, so that large customers who lose money are not treated as the best customers.
+
 ### 7.6 Product performance
 
 - **306 of the products are loss-making**, with a combined loss of $77.1K.
@@ -253,6 +271,12 @@ Final dataset: **9,994 rows × 22 columns**.
 - The **top 10 products by sales** account for only 10.6% of total sales, so revenue is not dependent on a few products.
 - **178 products** have more than $1,000 in sales but a margin below 5%. They sell well but earn almost nothing.
 - The **Canon imageCLASS 2200 Advanced Copier** is both the top product by sales and the top product by profit.
+
+#### Recommendation
+
+- Start with the 10 worst products, which cause 38% of all product losses. Reprice them, stop discounting them, or remove them from the range.
+- Review the 178 products with more than $1,000 in sales and less than 5% margin, and raise prices where possible.
+- Keep a healthy stock of top performers such as the Canon imageCLASS 2200 copier, which is the best product for both sales and profit.
 
 ### 7.7 Shipping
 
@@ -267,9 +291,17 @@ Final dataset: **9,994 rows × 22 columns**.
 - Margins are similar across all shipping modes (12–14%), so **shipping mode is not a main driver of profit**.
 - Shipping times are almost the same in every region (3.9–4.1 days).
 
+#### Recommendation
+
+- No change to shipping is needed for profitability, because all shipping modes earn similar margins.
+- Keep offering the faster shipping options (First Class and Same Day), since they do not reduce margin.
+- Focus profit improvement on discounts and pricing instead of shipping.
+
 ---
 
 ## 8. Recommendations
+
+The table below brings together the recommendations from each section of the analysis, in order of priority.
 
 | Priority | Recommendation | Based on | Expected impact |
 |---|---|---|---|
