@@ -98,12 +98,13 @@ ORDER BY total_profit DESC LIMIT 1;
 SELECT category,
 sub_category,
 product_name,
-SUM(profit)>0 AS losses
+ROUND(SUM(profit), 2) AS total_loss
 FROM superstore
 GROUP BY category,
 sub_category,
 product_name
-HAVING SUM(profit)<0;
+HAVING SUM(profit)<0
+ORDER BY total_loss ASC;
 
 
 -- Which products have high sales but low profit margins?
