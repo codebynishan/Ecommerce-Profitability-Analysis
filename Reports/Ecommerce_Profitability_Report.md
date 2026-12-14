@@ -348,7 +348,7 @@ Ecommerce_Profitability_Analysis/
 │   └── Exploratory_Data_Analysis.ipynb    # EDA and charts
 ├── sql/
 │   └── ecommerce_profitability_analysis.sql   # 40 business questions in SQL
-├── Tableau/                               # dashboard files
+├── Dashboard/                               
 └── Reports/
     ├── Ecommerce_Profitability_Report.md  # this report
     └── images/                            # charts used in this report
@@ -389,4 +389,4 @@ The findings in this report are also available as an interactive dashboard built
 | Loss by product | The 10 biggest loss-making products, led by the Cubify CubeX 3D printers |
 | Profit vs discount | Each order line's profit against its discount, showing losses growing as discounts rise |
 
-*Dashboard screenshots: to be added.*
+
