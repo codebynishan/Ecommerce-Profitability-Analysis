@@ -374,8 +374,6 @@ LIMIT 10;
 
 -- Which customers generate the highest losses?
 
--- Which customers generate the highest losses?
-
 SELECT
     customer_id,
     customer_name,
