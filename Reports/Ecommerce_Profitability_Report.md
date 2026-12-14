@@ -97,7 +97,7 @@ The raw data was already fairly clean. The checks and fixes were:
 | Postal code | Stored as a number | Converted to text, so it is treated as an identifier |
 | Ship date before order date | 0 cases | No action needed |
 | Duplicate rows | 1 order line appears twice | Kept and documented |
-| Product IDs with two names | 32 IDs | Kept and documented; product analysis groups by ID and name |
+| Product IDs with two names | 32 IDs | Kept and documented; product counts use the product ID |
 | Invalid sales, quantity or discount | None | No action needed |
 | Negative profit | 1,871 order lines | Kept, because these are real losses |
 | New field | `shipping_days` = ship date − order date | Added for shipping analysis |
@@ -265,6 +265,7 @@ Final dataset: **9,994 rows × 22 columns**.
 
 - **301 of the 1,862 products are loss-making** over the four years, with a combined loss of $76.7K. 1,558 products are profitable and 3 break even.
 - The **10 worst products account for 38% of all product-level losses**. They are mainly 3D printers (Cubify CubeX), large laser printers, conference tables and binding machines.
+  - Note: this 38% compares the 10 worst products ($29.5K loss) with the total loss of all 301 loss-making products ($76.7K). Compared with the loss from every loss-making order line ($156.1K), which also includes order lines of products that are profitable overall, the same 10 products account for 18.9%.
 - The **top 10 products by sales** account for only 10.6% of total sales, so revenue is not dependent on a few products.
 - **177 products** have more than $1,000 in sales but a margin below 5%. They sell well but earn almost nothing.
 - The **Canon imageCLASS 2200 Advanced Copier** is both the top product by sales and the top product by profit.
@@ -325,11 +326,10 @@ The table below brings together the recommendations from each section of the ana
 
 ## 10. Next Steps
 
-1. **Publish the dashboard** and add its public link to this report (see Appendix C).
-2. **Discount scenario model:** estimate profit under different discount caps (for example 10%, 15% and 20%).
-3. **Customer segmentation (RFM):** group customers by how recently they bought, how often they buy and how much they spend.
-4. **Product-level pricing review** for the 177 high-sales, low-margin products.
-5. **Sales forecasting** for the next 12 months, using the seasonal pattern.
+1. **Discount scenario model:** estimate profit under different discount caps (for example 10%, 15% and 20%).
+2. **Customer segmentation (RFM):** group customers by how recently they bought, how often they buy and how much they spend.
+3. **Product-level pricing review** for the 177 high-sales, low-margin products.
+4. **Sales forecasting** for the next 12 months, using the seasonal pattern.
 
 ---
 
@@ -347,8 +347,8 @@ Ecommerce_Profitability_Analysis/
 │   ├── sql_business_analysis.ipynb        # loads cleaned data into MySQL
 │   └── Exploratory_Data_Analysis.ipynb    # EDA and charts
 ├── sql/
-│   └── ecommerce_profitability_analysis.sql   # 40 business questions in SQL
-├── Tableau/                               # dashboard files
+│   └── ecommerce_profitability_analysis.sql   # 42 business questions in SQL
+├── Dashboard/                             # Looker Studio dashboard screenshots
 └── Reports/
     ├── Ecommerce_Profitability_Report.md  # this report
     └── images/                            # charts used in this report
@@ -363,11 +363,13 @@ Ecommerce_Profitability_Analysis/
 
 ### C. Interactive dashboard
 
-The findings in this report are also available as an interactive dashboard built in Google Looker Studio (formerly Data Studio). Every chart can be filtered by order year, region, customer segment and category.
+The findings in this report are also available as an interactive dashboard built in Google Looker Studio . Every page can be filtered by order year, region and customer segment, and page 2 can also be filtered by category.
 
-**Dashboard link:** *to be added*
+**Dashboard link:** [Superstore Profitability Dashboard](https://datastudio.google.com/s/oQ_jv9OpxkE)
 
 **Page 1: Executive Overview**
+
+![Dashboard page 1: Executive Overview](../Dashboard/dashboard_page1.png)
 
 | Element | What it shows |
 |---|---|
@@ -376,17 +378,17 @@ The findings in this report are also available as an interactive dashboard built
 | Profit by category | Technology and Office Supplies earn most of the profit; Furniture earns very little |
 | Sales by category | All three categories sell a similar amount, which shows Furniture's weak margin |
 | Profit by region | West and East lead; Central is the weakest |
-| Map | Profit by state |
+| Profit by state | Map of US states coloured by profit, from Texas (-$25.7K, the biggest loss) to California ($76.4K, the biggest profit) |
 
 **Page 2: Product and Profitability Analysis**
+
+![Dashboard page 2: Product and Profitability Analysis](../Dashboard/dashboard_page2.png)
 
 | Element | What it shows |
 |---|---|
 | KPI cards | Total sales, total products (1,862), profitable products (1,558), loss-making products (301), average discount (15.62%) |
 | Profit by sub-category | Profit for each sub-category, including the loss-making Tables, Bookcases and Supplies |
 | Discount by sub-category | Binders (37%), Machines (31%) and Tables (26%) have the highest average discounts |
-| Profit by product | The 10 most profitable products, led by the Canon imageCLASS 2200 copier ($25.2K) |
+| Profit by product | The 9 most profitable products, led by the Canon imageCLASS 2200 copier ($25.2K), with all other products grouped in an "Others" bar ($223.3K) |
 | Loss by product | The 10 biggest loss-making products, led by the Cubify CubeX 3D printers |
 | Profit vs discount | Each order line's profit against its discount, showing losses growing as discounts rise |
-
-*Dashboard screenshots: to be added.*
