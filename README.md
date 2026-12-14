@@ -105,59 +105,6 @@ Built in Google Looker Studio with filters for order year, region, segment and c
 |---|---|
 | ![Page 1](Dashboard/dashboard_page1.png) | ![Page 2](Dashboard/dashboard_page2.png) |
 
----
 
-## Project Structure
 
-```
-Ecommerce_Profitability_Analysis/
-├── data/
-│   ├── Raw/Superstore.csv                 # original dataset
-│   └── Processed/Superstore_Cleaned.csv   # cleaned dataset
-├── python/
-│   ├── data_cleaning.ipynb                # cleaning and preprocessing
-│   ├── sql_business_analysis.ipynb        # loads cleaned data into MySQL
-│   └── Exploratory_Data_Analysis.ipynb    # EDA and charts
-├── sql/
-│   └── ecommerce_profitability_analysis.sql   # 42 business questions
-├── Dashboard/                             # Looker Studio dashboard screenshots
-└── Reports/
-    ├── Ecommerce_Profitability_Report.md  # full analysis report
-    └── images/                            # report charts
-```
-
----
-
-## How to Run
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/codebynishan/Ecommerce-Profitability-Analysis.git
-   cd Ecommerce-Profitability-Analysis
-   ```
-2. Install the libraries:
-   ```bash
-   pip install pandas numpy matplotlib seaborn sqlalchemy mysql-connector-python python-dotenv jupyter
-   ```
-3. Run [data_cleaning.ipynb](python/data_cleaning.ipynb) to create the cleaned dataset.
-4. Create a `.env` file in the project folder with your MySQL details:
-   ```
-   MYSQL_USER=your_user
-   MYSQL_PASSWORD=your_password
-   MYSQL_HOST=localhost
-   MYSQL_PORT=3306
-   MYSQL_DATABASE=your_database
-   ```
-5. Run [sql_business_analysis.ipynb](python/sql_business_analysis.ipynb) to load the data into MySQL, then run the queries in [ecommerce_profitability_analysis.sql](sql/ecommerce_profitability_analysis.sql).
-6. Run [Exploratory_Data_Analysis.ipynb](python/Exploratory_Data_Analysis.ipynb) for the charts.
-
----
-
-## Skills Demonstrated
-
-- **Data cleaning** with pandas: types, dates, duplicates and derived columns
-- **SQL**: aggregations, `GROUP BY`, `CASE` buckets, `HAVING` filters and subqueries to answer 42 business questions
-- **Exploratory analysis and visualisation** with Matplotlib and Seaborn
-- **Dashboard design** in Looker Studio with KPI cards, charts, a state map and interactive filters
-- **Business storytelling**: turning numbers into prioritised, measurable recommendations
 

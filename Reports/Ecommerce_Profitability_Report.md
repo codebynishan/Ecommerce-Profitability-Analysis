@@ -347,8 +347,8 @@ Ecommerce_Profitability_Analysis/
 │   ├── sql_business_analysis.ipynb        # loads cleaned data into MySQL
 │   └── Exploratory_Data_Analysis.ipynb    # EDA and charts
 ├── sql/
-│   └── ecommerce_profitability_analysis.sql   # 42 business questions in SQL
-├── Dashboard/                             # Looker Studio dashboard screenshots
+│   └── ecommerce_profitability_analysis.sql   # 40 business questions in SQL
+├── Dashboard/                               
 └── Reports/
     ├── Ecommerce_Profitability_Report.md  # this report
     └── images/                            # charts used in this report
@@ -392,3 +392,5 @@ The findings in this report are also available as an interactive dashboard built
 | Profit by product | The 9 most profitable products, led by the Canon imageCLASS 2200 copier ($25.2K), with all other products grouped in an "Others" bar ($223.3K) |
 | Loss by product | The 10 biggest loss-making products, led by the Cubify CubeX 3D printers |
 | Profit vs discount | Each order line's profit against its discount, showing losses growing as discounts rise |
+
+
